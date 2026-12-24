@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>武夷岩茶（大红袍）制作技艺 · 数字人文网站</title>
+<style>
+:root{
+  --ink:#1d2321; --paper:#f4efe4; --card:#fffdf8; --line:#e4dcc9;
+  --tea:#3f5c46; --tea-d:#2b4032; --amber:#b07d2b; --amber-l:#e8c98a;
+  --red:#a23c2c; --gray:#8a8577;
+  --c-verified:#2f7d4f; --c-cross:#3a7ca5; --c-interval:#c98a2b; --c-conflict:#b23b2e; --c-needv:#8a5a9c; --c-ph:#9a948a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Source Han Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--paper);color:var(--ink);line-height:1.7}
+a{color:var(--tea);word-break:break-all}
+header.top{background:linear-gradient(135deg,#2b4032,#3f5c46);color:#f4efe4;padding:26px 20px 18px}
+header.top .brand{font-size:13px;letter-spacing:3px;opacity:.85}
+header.top h1{font-size:26px;font-weight:800;margin:4px 0 6px}
+header.top .sub{font-size:14px;opacity:.9}
+nav.tabs{display:flex;flex-wrap:wrap;gap:2px;background:var(--tea-d);padding:0 12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+nav.tabs button{background:transparent;color:#e7dfce;border:none;padding:14px 18px;font-size:15px;cursor:pointer;border-bottom:3px solid transparent;font-weight:600}
+nav.tabs button.on{color:#fff;border-bottom-color:var(--amber-l);background:rgba(255,255,255,.06)}
+main{max-width:1080px;margin:0 auto;padding:26px 18px 80px}
+section.page{display:none;animation:fade .3s}
+section.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+h2.sect{font-size:22px;color:var(--tea-d);margin:26px 0 12px;padding-left:12px;border-left:5px solid var(--amber)}
+h3.blk{font-size:17px;color:var(--tea);margin:18px 0 8px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--gray)}
+.kv .v{font-weight:600;text-align:right}
+.badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;color:#fff;white-space:nowrap;vertical-align:middle}
+.b-verified{background:var(--c-verified)}.b-cross_checked{background:var(--c-cross)}
+.b-interval{background:var(--c-interval)}.b-conflict{background:var(--c-conflict)}
+.b-needs_verification{background:var(--c-needv)}.b-placeholder{background:var(--c-ph)}
+.rarity{display:inline-block;font-weight:800;font-size:11px;padding:1px 7px;border-radius:4px;color:#fff}
+.r-SSR{background:#b07d2b}.r-SR{background:#7a4fa3}.r-R{background:#3a7ca5}.r-N{background:#7d8a72}
+.src{font-size:12.5px;color:var(--gray);margin-top:8px}
+.src b{color:var(--tea-d)}
+.pill{display:inline-block;background:#eef3ec;border:1px solid #d6e2d3;color:var(--tea-d);font-size:12.5px;padding:2px 9px;border-radius:14px;margin:2px 3px 2px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px}
+.flow .st{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;flex:1 1 140px;min-width:130px}
+.flow .st .n{font-size:11px;color:var(--amber);font-weight:700}
+.flow .st .t{font-weight:700}
+.flow .st .d{font-size:12px;color:var(--gray);margin-top:3px}
+.timeline{position:relative;margin-left:10px;padding-left:22px;border-left:2px solid var(--amber-l)}
+.timeline .ev{position:relative;margin-bottom:16px}
+.timeline .ev::before{content:"";position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--amber);border:2px solid #fff}
+.timeline .yr{font-weight:800;color:var(--tea-d)}
+.toggle{margin:8px 0}
+.toggle button{background:#fff;border:1px solid var(--tea);color:var(--tea);padding:5px 14px;border-radius:16px;cursor:pointer;font-size:13px;margin-right:8px}
+.toggle button.on{background:var(--tea);color:#fff}
+.term{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.term .en{font-size:11px;color:var(--amber);font-style:italic;letter-spacing:.5px}
+.term .name{font-size:17px;font-weight:800;color:var(--tea-d);margin:1px 0 4px}
+.term .def{font-size:13.5px}
+.warn{background:#fbf1ec;border:1px solid #e6c4b8;border-radius:10px;padding:14px 16px;color:#7a2f22;font-size:13.5px}
+.note{background:#eef2f5;border:1px solid #cdd9e2;border-radius:10px;padding:12px 15px;font-size:13px;color:#2b4032}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--tea);color:#fff;font-weight:600}
+tr:nth-child(even) td{background:#faf7f0}
+/* game */
+#game .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+#game .hud{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:14px}
+#game .hud span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+#game .hud b{color:var(--tea-d);font-size:16px}
+.btn{background:var(--tea);color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:600;margin:6px 6px 0 0}
+.btn.sec{background:#fff;color:var(--tea);border:1px solid var(--tea)}
+.btn:disabled{background:#c8ccc4;color:#fff;cursor:not-allowed}
+.bar{height:26px;background:#eee;border-radius:13px;position:relative;overflow:hidden;margin:10px 0}
+.bar .zone{position:absolute;top:0;height:100%;background:rgba(47,125,79,.28);border-left:2px solid #2f7d4f;border-right:2px solid #2f7d4f}
+.bar .needle{position:absolute;top:-3px;width:4px;height:32px;background:var(--red);left:0}
+.bar .lab{position:absolute;right:8px;top:3px;font-size:12px;color:#333;z-index:3}
+.dial{width:220px;height:220px;border-radius:50%;margin:6px auto;position:relative;background:conic-gradient(#3a7ca5 0 18%,#2f7d4f 18% 34%,#c98a2b 34% 55%,#b23b2e 55% 100%)}
+.dial .c{position:absolute;inset:26px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial .c b{font-size:30px}
+.dial .c small{font-size:11px;color:var(--gray)}
+.dial .mk{position:absolute;top:50%;left:50%;width:100px;height:4px;background:var(--ink);transform-origin:0 50%;border-radius:3px}
+.leaf{display:inline-block;width:26px;height:26px;border-radius:0 100% 0 100%;background:#5a8f5a;margin:2px;transition:.2s}
+.outcard{background:#f3f7f1;border:1px solid #cfe0d0;border-radius:12px;padding:18px}
+.lead{font-size:15px;color:var(--tea-d)}
+.lead .q{font-style:italic;color:var(--amber);border-left:3px solid var(--amber-l);padding-left:10px;margin:8px 0}
+footer.foot{border-top:1px solid var(--line);color:var(--gray);font-size:12.5px;padding:18px;text-align:center;margin-top:30px}
+.legend{font-size:12px;color:var(--gray);margin:6px 0 14px}
+.legend .badge{margin-right:4px}
+
+/* 工序知识卡片 */
+.scard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;cursor:pointer;
+  transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.scard:hover{border-color:var(--amber);transform:translateY(-3px);box-shadow:0 6px 16px rgba(176,125,43,.18)}
+.scard .sn{font-size:12px;font-weight:800;color:#fff;background:var(--tea);display:inline-block;padding:2px 9px;border-radius:11px}
+.scard .stt{font-size:17px;font-weight:800;color:var(--tea-d);margin:7px 0 3px}
+.scard .sal{font-size:12px;color:var(--amber);font-weight:600}
+.scard .sbr{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scard .sfoot{margin-top:9px;font-size:11.5px;color:var(--amber);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.scard .sfoot .ck{font-size:11px;color:var(--gray);font-weight:600}
+#scModal{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,28,22,.6);padding:24px 14px;overflow:auto}
+#scModal.on{display:flex;align-items:flex-start;justify-content:center}
+#scModal .box{background:var(--paper);max-width:720px;width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.3);margin:auto}
+#scModal .mh{background:linear-gradient(135deg,#2b4032,#3f5c46);color:#f4efe4;padding:16px 20px;border-radius:14px 14px 0 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#scModal .mh h4{font-size:20px;font-weight:800}
+#scModal .mh .no{font-size:12px;opacity:.85;letter-spacing:1px}
+#scModal .mh .x{background:rgba(255,255,255,.15);border:none;color:#fff;font-size:20px;width:32px;height:32px;border-radius:50%;cursor:pointer;flex:none;line-height:1}
+#scModal .mbody{padding:8px 20px 18px}
+#scModal .clause{padding:12px 0;border-bottom:1px dashed var(--line)}
+#scModal .clause:last-child{border-bottom:none}
+#scModal .clause .ch{display:flex;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+#scModal .clause .cn{background:#e8c98a;color:#6b5b3a;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:6px;white-space:nowrap}
+#scModal .clause .cs{font-weight:700;color:var(--tea-d)}
+#scModal .clause .ct{font-size:14px;color:var(--ink)}
+#scModal .mfoot{font-size:12px;color:var(--gray);padding:10px 20px 16px;border-top:1px solid var(--line)}
+
+/* 传承晋升阶梯 */
+.pyr-row{display:flex;align-items:center;gap:14px;margin:10px 0;flex-wrap:wrap}
+.pyr-bar{border-radius:8px;padding:12px 14px;min-width:110px;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pyr-bar.r-SSR{background:linear-gradient(90deg,#8a5f12,#b07d2b)}
+.pyr-bar.r-SR{background:linear-gradient(90deg,#5b3a86,#7a4fa3)}
+.pyr-bar.r-R{background:linear-gradient(90deg,#2c5f83,#3a7ca5)}
+.pyr-bar.r-N{background:linear-gradient(90deg,#5a6650,#7d8a72)}
+.pyr-bar span{font-weight:800;font-size:15px}
+.pyr-meta{font-size:13px;color:var(--gray)}
+.pyr-meta b{display:block;color:var(--tea-d);font-size:16px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">武夷山 · 中国非物质文化遗产数字人文</div>
+  <h1>武夷岩茶（大红袍）制作技艺</h1>
+  <div class="sub">国家级非遗 Ⅷ-63 · 数据驱动的档案库 · 传承谱系 · 互动经营游戏《做青》</div>
+</header>
+<nav class="tabs">
+  <button data-p="home" class="on">首页</button>
+  <button data-p="archive">① 档案区</button>
+  <button data-p="lineage">② 传承谱系</button>
+  <button data-p="game">③ 游戏《做青》</button>
+  <button data-p="data">④ 标准原文</button>
+  <button data-p="terroir" onclick="go('terroir')">⑤ 风土区</button>
+</nav>
+<main>
+
+<!-- 首页 -->
+<section class="page on" id="home">
+  
+  <div class="lead">
+    本站三块内容全部由同一批<b>已核验数据</b>驱动：档案区讲"是什么、怎么做"，传承谱系列"谁在做"，游戏区让玩家亲手把一次制茶跑一遍——游戏里每个数值都能在档案区点开看出处。
+    <div class="q">核心纪律：已核验的当"事实"展示；口径冲突的当"考据"并列展示；查无出处的当"待验证占位"，绝不当定论。</div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="kv"><span class="k">项目序号</span><span class="v">413</span></div>
+      <div class="kv"><span class="k">项目编号</span><span class="v">Ⅷ-63</span></div>
+      <div class="kv"><span class="k">公布</span><span class="v">2006 第一批</span></div>
+      <div class="kv"><span class="k">类别</span><span class="v">传统技艺</span></div>
+      <div class="kv"><span class="k">保护单位</span><span class="v">武夷山市文化馆</span></div></div>
+    <div class="card"><div class="kv"><span class="k">传承人</span><span class="v">48 人 / 四级</span></div>
+      <div class="kv"><span class="k">国家级</span><span class="v">2</span></div>
+      <div class="kv"><span class="k">国际标准</span><span class="v">DB35/T 2157-2023</span></div>
+      <div class="kv"><span class="k">UNESCO</span><span class="v">2022 人类非遗</span></div></div>
+    <div class="card"><h3 class="blk" style="margin-top:0">三大入口</h3>
+      <p style="font-size:13.5px">① 档案区：项目身份·工序知识卡片·术语知识卡片·历史脉络<br>② 传承谱系：48人分级名录·分批沿革·品牌映射·立标叙事<br>③ 游戏《做青》：看天做青→倒青→做青→双炒双揉→炭焙，跑出你的茶</p>
+      <button class="btn" style="margin-top:8px" onclick="go('game')">直接开玩《做青》</button></div>
+  </div>
+  <div class="note" style="margin-top:16px">主源收敛：工艺/术语/器具以福建省地方标准 <b>DB35/T 2157—2023</b> 为准；项目身份以中国非遗网项目页为准；宏观总量用武夷山市政府统计与行业协会口径；地理标志产品要求见 <b>GB/T 18745—2026</b>（2027-04-01 实施，现处过渡期）。茶青价等价格类数据存在口径差异，仅作区间与玩法参数，不上单一真值。</div>
+</section>
+
+<!-- 档案区 -->
+<section class="page" id="archive">
+  <h2 class="sect">项目身份</h2>
+  <div class="card" id="arch-identity"></div>
+
+  <h2 class="sect">制作工序</h2>
+  
+  <h3 class="blk">工序知识卡片 · 点击查看标准原文</h3>
+  <div style="font-size:12.5px;color:var(--gray);margin:-4px 0 12px">按 DB35/T 2157—2023 第 5 章 5.1–5.16 排列；点击任意卡片，展开该工序在「④ 标准原文」数据表中的全部子条款原文。</div>
+  <div class="grid g3" id="stepcards"></div>
+  <div id="scModal"><div class="box">
+    <div class="mh"><div><div class="no" id="scmNo"></div><h4 id="scmTitle"></h4></div><button class="x" onclick="closeStep()">×</button></div>
+    <div class="mbody" id="scmBody"></div>
+    <div class="mfoot">内容 100% 取自 DB35/T 2157—2023《非物质文化遗产 武夷岩茶传统制作技艺》第 5 章，与「④ 标准原文」数据表同源同值。</div>
+  </div></div>
+
+  <h2 class="sect">术语知识卡片 · 点击查看标准原文</h2>
+  <div style="font-size:12.5px;color:var(--gray);margin:-4px 0 12px">按 DB35/T 2157—2023 第 3 章 3.3–3.11 排列；点击任意术语卡片，展开该术语在标准中的英文译名、别名与定义原文（与术语 Excel 数据表同源同值）。</div>
+  <div class="grid g3" id="terms"></div>
+  <style>#termModal{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,28,22,.6);padding:24px 14px;overflow:auto}#termModal.on{display:flex;align-items:flex-start;justify-content:center}#termModal .box{background:var(--paper);max-width:720px;width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.3);margin:auto}#termModal .mh{background:linear-gradient(135deg,#2b4032,#3f5c46);color:#f4efe4;padding:16px 20px;border-radius:14px 14px 0 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}#termModal .mh h4{font-size:20px;font-weight:800}#termModal .mh .no{font-size:12px;opacity:.85;letter-spacing:1px}#termModal .mh .x{background:rgba(255,255,255,.15);border:none;color:#fff;font-size:20px;width:32px;height:32px;border-radius:50%;cursor:pointer;flex:none;line-height:1}#termModal .mbody{padding:8px 20px 18px}#termModal .clause{padding:12px 0;border-bottom:1px dashed var(--line)}#termModal .clause .ch{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}#termModal .clause .cn{background:#e8c98a;color:#6b5b3a;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:6px;white-space:nowrap}#termModal .clause .cs{font-weight:700;color:var(--tea-d);font-size:16px}#termModal .trow{font-size:14px;color:var(--ink);margin:6px 0;line-height:1.7}#termModal .trow b{color:var(--tea)}#termModal .ten{font-style:italic;color:var(--amber)}#termModal .mfoot{font-size:12px;color:var(--gray);padding:10px 20px 16px;border-top:1px solid var(--line)}</style>
+  <div id="termModal"><div class="box">
+    <div class="mh"><div><div class="no" id="tmNo"></div><h4 id="tmTitle"></h4></div><button class="x" onclick="closeTerm()">×</button></div>
+    <div class="mbody" id="tmBody"></div>
+    <div class="mfoot">内容 100% 取自 DB35/T 2157—2023《非物质文化遗产 武夷岩茶传统制作技艺》第 3 章「术语和定义」3.3–3.11，与术语 Excel 数据表同源同值。</div>
+  </div></div>
+
+  
+
+  <h2 class="sect">历史脉络</h2>
+  <div class="timeline" id="hist"></div>
+
+  
+</section>
+
+<!-- 传承谱系 -->
+<section class="page" id="lineage">
+  <h2 class="sect">传承人分级结构</h2>
+  <div class="grid g3" id="lvstat"></div>
+
+  <h2 class="sect">传承晋升阶梯</h2>
+  <div style="font-size:12.5px;color:var(--gray);margin:-4px 0 12px">县级 → 市级 → 省级 → 国家级四级晋升阶梯；色条宽度示意该级别代表性传承人规模，右侧为可核验的代表人物（依据武政综〔2022〕55号、〔2025〕5号及各级公布名单）。</div>
+  <div id="pyramid"></div>
+
+  <h3 class="blk">分批公布沿革</h3>
+  <div class="timeline" id="batchtl"></div>
+
+  <h2 class="sect">传承人档案（按级别）</h2>
+  <div id="inhcards"></div>
+
+  <h2 class="sect">传承人 ↔ 品牌映射</h2>
+  <div class="card" id="brandmap"></div>
+
+  <h2 class="sect">"传承人即标准起草人"——终章立标叙事的事实支撑</h2>
+  <div class="note">DB35/T 2157—2023 起草人名单中，多位正是本项目各级代表性传承人（刘国英、刘宝顺、叶启桐、吴宗燕、游玉琼、刘锋、王顺明、王国兴、黄圣亮、陈孝文 等）。<br>
+  <b>修正</b>：此前"王顺明等=GB/T 18745 主要起草人"的说法作废——GB/T 18745—2026 前言未列个人姓名；传承人参与立标的身份应挂在 <b>DB35/T 2157</b> 上。</div>
+</section>
+
+<!-- 游戏 -->
+<section class="page" id="game">
+  <h2 class="sect">《做青》· 一次真实制茶经营</h2>
+  <div class="lead">你是天心岩茶村接手祖传小茶厂的新师傅。跟着 16 道工序把一季茶跑完，每个选择背后都是档案区里的真实数据。<div class="q">"做青定香，炭焙定醇厚耐存。"</div></div>
+  <div id="gameWrap"></div>
+</section>
+
+
+<!-- ④ 标准原文数据 -->
+<section class="page" id="data">
+  <h2 class="sect">④ 标准原文数据 · 第 5 章「传统制作技艺」（5.1–5.16）</h2>
+  <div class="note">数据 100% 取自福建省地方标准 <b>DB35/T 2157—2023《非物质文化遗产 武夷岩茶传统制作技艺》</b>第 5 章正文，按 5.1 至 5.16 十六道工序依次分类；同一工序下的子条款（如 5.2.1／5.2.2／5.2.3）保留原编号与原文表述，未作改写。本页为档案区「工艺详解」的标准原文底本，亦与游戏《做青》各关判定阈值的出处一致。</div>
+  <table style="margin-top:14px">
+    <thead><tr>
+      <th style="width:150px">工序（条款）</th>
+      <th style="width:70px">条款号</th>
+      <th style="width:150px">小标题／别名</th>
+      <th>标准原文（第 5 章 传统制作技艺）</th>
+    </tr></thead>
+    <tbody>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.1 采摘</td><td style="text-align:center;white-space:nowrap">5.1</td><td style="color:#6b5b3a">开面采</td><td>当新梢形成驻芽，顶叶展开后采3～4叶，俗称开面采。采摘要求掌心向上，以食指钩住鲜叶，用拇指指头之力，将新梢摘断。</td></tr>
+<tr><td rowspan="3" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.2 倒青（萎凋）</td><td style="text-align:center;white-space:nowrap">5.2.1</td><td style="color:#6b5b3a">日光倒青</td><td>茶青倒入青弧内，抖松散热，再经过开青，将茶青均匀平铺于水筛上，置于太阳光下进行晒青，晒青时间应根据茶青老嫩、品种、采摘时间、产地、气候等因素决定，期间可翻拌茶青1～2次，可采用“两晒两晾”方式。</td></tr>
+<tr><td style="text-align:center;white-space:nowrap">5.2.2</td><td style="color:#6b5b3a">加温倒青</td><td>将茶青摊于青楼二层的竹帘上，用柴火加温。期间适时翻拌茶青，使茶青受热均匀。</td></tr>
+<tr><td style="text-align:center;white-space:nowrap">5.2.3</td><td style="color:#6b5b3a">倒青程度</td><td>茶青由鲜绿色转为暗绿色，叶面失去光泽，用手触摸茶青质地转为稍软，第二叶自然下垂，由青气转为略带清香，即可进入做青工序。</td></tr>
+<tr><td rowspan="4" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.3 做青（晾青⇌摇青）</td><td style="text-align:center;white-space:nowrap">5.3.1</td><td style="color:#6b5b3a">概述</td><td>通过晾青、摇青，再晾青、摇青，交替循环，反复多次，根据“看青做青、看天做青”的原则来决定摇青次数和轻重以及晾青厚度和时间，当青叶呈现“绿叶红镶边”，为“三红七绿”时，即可进入炒青工序。</td></tr>
+<tr><td style="text-align:center;white-space:nowrap">5.3.2</td><td style="color:#6b5b3a">摇青</td><td>用水筛进行手工摇青，使青叶在水筛面上作旋转与翻滚运动，茶青与筛面、茶青之间相互摩擦碰撞，经过多次摇青后，让青叶呈现绿叶红镶边，重摇时可以加以“做手”。根据“看青做青”的原则来决定摇青程度，每次摇青后，茶青都呈现出不同程度的还阳状态。</td></tr>
+<tr><td style="text-align:center;white-space:nowrap">5.3.3</td><td style="color:#6b5b3a">做手</td><td>亦称碰青，将双掌直竖，用双手将茶青挤合放松，进行轻轻拍打抖碰，使青叶互碰而磨擦，以弥补摇青不足。</td></tr>
+<tr><td style="text-align:center;white-space:nowrap">5.3.4</td><td style="color:#6b5b3a">晾青</td><td>每次摇青后将茶青收拢或并筛，前期薄摊，中后期逐渐堆厚成“鸟巢”状，放置于青架上进行摊晾发酵，根据“看青做青、看天做青”的原则来决定晾青厚度和时间，每次晾青，茶青退青达一定程度时，即可进行下一次摇青。</td></tr>
+<tr><td rowspan="4" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.4 初炒</td><td style="text-align:center;white-space:nowrap">5.4.1</td><td style="color:#6b5b3a">概述</td><td>宜使用斜锅进行炒青，当锅底壁发白，手伸至锅口上方手背有一定灼热感但又可承受时，则锅温已达到初炒温度要求。将适量做青叶投入锅内进行炒青，当青叶变软，炒熟，炒透时即可起锅进行初揉。炒青有团炒、翻炒、吊炒三种手法，前期团炒，中期翻炒，后期吊炒。</td></tr>
+<tr><td style="text-align:center;white-space:nowrap">5.4.2</td><td style="color:#6b5b3a">团炒</td><td>双手手指分开，执茶青呈球形，用手不离叶、茶青不散开的方式在锅中滚炒，以快速提高叶温。当水汽大量产生，茶青会烫手即行翻炒。</td></tr>
+<tr><td style="text-align:center;white-space:nowrap">5.4.3</td><td style="color:#6b5b3a">翻炒</td><td>炒时双手手指并拢，手心先向下呈半圆形从锅中向锅边移动，至手掌边相靠时手心即翻转向上，将茶青整体自下而上、由里向外翻动。</td></tr>
+<tr><td style="text-align:center;white-space:nowrap">5.4.4</td><td style="color:#6b5b3a">吊炒</td><td>手执茶青向上离锅心一定的高度，停留片刻后使茶青呈松散状飘落入锅，如此往复。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.5 初揉</td><td style="text-align:center;white-space:nowrap">5.5</td><td style="color:#6b5b3a">倒蝶形回转揉捻</td><td>青叶起锅后置于揉茶苈上趁热揉捻，中间解块一次。揉捻至茶汁部分外溢黏手，茶叶基本卷成条索，即可解块复炒。采用双手向左右前方交叉式的倒蝶形回转手法揉捻，一手拇指打开加压搓揉，另一手手指并拢护住茶团为推进动力，双手交叉替换进行。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.6 复炒</td><td style="text-align:center;white-space:nowrap">5.6</td><td style="color:#6b5b3a">—</td><td>用双手将初揉的茶叶呈圆形散铺于锅中，用双手指尖收聚茶叶翻面，重复几次后即可起锅复揉。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.7 复揉</td><td style="text-align:center;white-space:nowrap">5.7</td><td style="color:#6b5b3a">—</td><td>揉法同初揉，揉速稍加快，使条索进一步卷曲紧结，茶汁充分溢出，即可解块送入焙间初焙。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.8 初焙</td><td style="text-align:center;white-space:nowrap">5.8</td><td style="color:#6b5b3a">亦称毛火、走水焙、抢水焙</td><td>经过“双炒双揉”后的茶叶送入焙间，倒入焙笼中的焙筛上，并薄摊均匀，然后将焙笼移至焙窟上，采用明火烘焙。用手判断茶叶接近半干时即应翻焙，取下焙笼置于焙盘上，双手翻拌并摊开焙筛中的茶叶，将焙笼移向较低温度的焙窟上再焙，中间翻焙1次，焙笼逐渐向较低温度的焙窟上移动再焙，当茶叶不粘手并有刺手感时即可下焙进行扬簸。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.9 扬簸</td><td style="text-align:center;white-space:nowrap">5.9</td><td style="color:#6b5b3a">—</td><td>初焙后的茶叶倒入簸箕，每2焙笼茶叶做1次扬簸，使叶温下降，并扬去碎末、三角片、轻条、梗皮及夹杂物。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.10 凉索</td><td style="text-align:center;white-space:nowrap">5.10</td><td style="color:#6b5b3a">宝色／蛙皮绿</td><td>将扬簸后的茶叶摊在水筛上，每6焙摊成1筛，再移出焙间置于凉架上摊凉后，手握凉索叶变软，闻之有熟化果香，色泽变为油亮沙黄（俗称宝色或蛙皮绿），即可进行拣剔。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.11 拣剔</td><td style="text-align:center;white-space:nowrap">5.11</td><td style="color:#6b5b3a">含“巡茶”</td><td>拣茶工对凉索的茶叶进行拣剔，拣去黄片、茶梗、三角片、夹杂物等，再由拣茶工将拣剔过的茶叶巡拣一遍（俗称为“巡茶”），将尚未拣剔的黄片、茶梗全部去尽，即可进行复焙。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.12 复焙</td><td style="text-align:center;white-space:nowrap">5.12</td><td style="color:#6b5b3a">—</td><td>经拣剔的茶叶，放入焙笼内，将其平铺于焙筛上，进行烘焙。焙至用手捻茶成末即可进行吃火。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.13 吃火</td><td style="text-align:center;white-space:nowrap">5.13</td><td style="color:#6b5b3a">—</td><td>对足干茶叶再进行烘焙，根据产品要求确定焙火程度。焙足，焙透，焙匀后即可进行团包。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.14 团包</td><td style="text-align:center;white-space:nowrap">5.14</td><td style="color:#6b5b3a">—</td><td>茶叶吃火起焙摊凉后用毛边纸进行团包，团包时将纸连茶取于左手、靠于胸前，右手拾起纸面，四面拾褶紧紧捻成圆包。拾褶后于“纸脐”上一压，将团包褶合口向下放置于簸箕中，等候补火。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.15 补火</td><td style="text-align:center;white-space:nowrap">5.15</td><td style="color:#6b5b3a">俗称“坑火”</td><td>补火俗称“坑火”，补火时焙笼较高的一端朝上，将团包茶叠放于焙笼中，每焙笼放入3层团包茶，再将焙笼放于焙窟上，焙笼顶加盖焙苈，当手触焙笼上部团包纸面有热度即可。</td></tr>
+<tr><td rowspan="1" style="background:#e8c98a;font-weight:700;color:#2b4032;text-align:center;vertical-align:middle">5.16 装箱</td><td style="text-align:center;white-space:nowrap">5.16</td><td style="color:#6b5b3a">—</td><td>补火后，趁热装箱，将茶叶装入内衬有锡箔纸或毛边纸的茶箱内，即可入库，供下一步处理。</td></tr>
+    </tbody>
+  </table>
+  <div class="src" style="margin-top:10px">出处：DB35/T 2157—2023 第 5 章；发布 2023-11-29、实施 2024-02-29；福建省市场监督管理局发布。工序链与 3.2 术语定义、附录 A 器具同源。</div>
+</section>
+
+<section class="page" id="terroir">
+<style>
+.tt-wrap{max-width:1080px;margin:0 auto;padding:8px 4px 40px}
+.tt-h{font-size:24px;font-weight:800;color:var(--tea-d);margin:6px 0 2px}
+.tt-sub{color:var(--gray);margin:0 0 16px;font-size:14px}
+.tt-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.tt-card>h3{margin:0 0 4px;font-size:18px;color:var(--tea-d)}
+.tt-card>.cap{color:var(--gray);font-size:13px;margin:0 0 14px}
+.tt-exp{font-size:12px;color:var(--gray);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+/* 模拟器 */
+.tt-sim{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.tt-sim{grid-template-columns:1fr}}
+.tt-ctrl label{display:block;font-size:13px;color:var(--ink);margin:10px 0 4px;font-weight:600}
+.tt-seg{display:flex;gap:8px;flex-wrap:wrap}
+.tt-seg button{flex:1;min-width:84px;padding:9px;border:1px solid var(--line);background:#fff;border-radius:9px;cursor:pointer;font-size:14px}
+.tt-seg button.on{background:var(--tea);color:#fff;border-color:var(--tea)}
+.tt-sim input[type=range]{width:100%}
+.tt-out{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tt-out .big{font-size:30px;font-weight:800;color:var(--tea-d)}
+.tt-kv{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0;font-size:14px}
+.tt-kv .k{color:var(--gray)}.tt-kv .v{font-weight:700;color:var(--tea-d)}
+.tt-warn{background:#fbf1e8;border:1px solid #e8c98a;color:#7a4e12;border-radius:9px;padding:8px 12px;font-size:13px;margin-top:10px}
+/* 真实降水小图 */
+.tt-real{margin-top:14px}
+.tt-real h4{margin:0 0 4px;font-size:14px;color:var(--tea-d)}
+.tt-real .cap{font-size:12px;color:var(--gray);margin:0 0 8px}
+.tt-chart{display:flex;align-items:flex-end;gap:5px;height:120px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tt-chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.tt-chart .bar{width:70%;background:#9db8c9;border-radius:3px 3px 0 0}
+.tt-chart .yr{font-size:10px;color:var(--gray);margin-top:3px}
+.tt-real .tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.tt-real .tbl td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.tt-real .tbl td:first-child{text-align:left;color:var(--gray)}
+.tt-sum{font-size:13px;color:var(--tea-d);margin-top:8px}
+</style>
+<div class="tt-wrap">
+  <div class="tt-h">⑤ 风土区 · 气候 → 产量因果链</div>
+  <p class="tt-sub">只看一条因果链：<b>采青季天气（真实降水）→ 折干率 → 干茶产量</b>。左侧为 2015–2024 采青季真实降水（Open-Meteo ERA5），右侧为按天气档折算干茶斤数的换算器。折干率三档已多源核验；「日降水→档位」阈值仅为<b>可调划分口径</b>，不作定论。</p>
+
+  <!-- 模块三：天气-产量模拟器 -->
+  <div class="tt-card">
+    <h3>采青季气候 → 干茶产量 · 换算器</h3>
+    <p class="cap">模型（折干率三档）已核验；「降雨量→档位」阈值仅为<b>可调划分口径</b>，不作定论。雨天额外走「日光倒青失败→青楼加温倒青」并计「收茶青扣水」品质扣分。</p>
+    <div class="tt-sim">
+      <div class="tt-ctrl">
+        <label>天气档位（对应折干率）</label>
+        <div class="tt-seg" id="tt-wx">
+          <button data-w="sunny" class="on">晴 · 7~8∶1</button>
+          <button data-w="cloud">多云 · 10∶1</button>
+          <button data-w="rain">雨 · 12~13∶1</button>
+        </div>
+        <label>今日采青（鲜叶）投入：<b id="tt-freshv">800</b> 斤</label>
+        <input type="range" id="tt-fresh" min="100" max="2000" step="50" value="800">
+        <div class="tt-real">
+          <h4>采青季降水 · 2015–2024 真实数据</h4>
+          <p class="cap">Open-Meteo ERA5（27.66N/117.98E，海拔227m），变量为日累计降水。下图为逐年采青季(4–5月)雨天数(≥10mm)。</p>
+          <div class="tt-chart" id="tt-chart"></div>
+          <div class="tt-sum" id="tt-sum"></div>
+          <table class="tbl" id="tt-tbl"></table>
+          <p class="cap" style="margin-top:8px">数据性质：ERA5 约0.1°格点再分析，非本地雨量站实测，局地峰值可能低估。阈值口径（可调）：日降水 &lt;1mm≈晴／1–10mm≈多云／≥10mm≈雨。</p>
+        </div>
+      </div>
+      <div class="tt-out">
+        <div class="big"><span id="tt-yield">—</span> 斤</div>
+        <div class="tt-exp" style="margin:2px 0 10px">预计干茶（含优质率≈0.5、精制得率≈0.5，与游戏《做青》同口径）</div>
+        <div class="tt-kv"><span class="k">折干比</span><span class="v" id="tt-ratio">7.5 : 1</span></div>
+        <div class="tt-kv"><span class="k">鲜叶投入</span><span class="v" id="tt-freshv2">800 斤</span></div>
+        <div class="tt-kv"><span class="k">理论折干（÷折干比）</span><span class="v" id="tt-dry">—</span></div>
+        <div class="tt-kv"><span class="k">优质茶（×0.5×0.5）</span><span class="v" id="tt-good">—</span></div>
+        <div class="tt-warn" id="tt-wxhint" style="display:none"></div>
+        <div class="tt-exp" id="tt-yearpick" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---- 模拟器 ---- */
+var TT_WX={sunny:[7,8],cloud:[10,10],rain:[12,13]};
+var TT_wx="sunny", TT_fresh=800;
+function ttMid(a){return (a[0]+a[1])/2;}
+function ttCalc(){
+ var r=ttMid(TT_WX[TT_wx]); var dry=TT_fresh/r; var good=dry*0.5*0.5;
+ document.getElementById("tt-ratio").textContent=r+" : 1";
+ document.getElementById("tt-freshv2").textContent=TT_fresh+" 斤";
+ document.getElementById("tt-dry").textContent=dry.toFixed(1)+" 斤";
+ document.getElementById("tt-good").textContent=good.toFixed(1)+" 斤";
+ document.getElementById("tt-yield").textContent=good.toFixed(1);
+ var hint=document.getElementById("tt-wxhint");
+ if(TT_wx==="rain"){hint.style.display="block";hint.innerHTML="☔ 日光倒青受阻 → 转<b>青楼加温倒青</b>；「收茶青扣水」计入品质扣分，折干比升至 12~13。";}
+ else if(TT_wx==="cloud"){hint.style.display="block";hint.innerHTML="⛅ 折干比约 10∶1；做青时间相应延长，注意走水均匀。";}
+ else{hint.style.display="none";}
+}
+function ttWireSim(){
+ var seg=document.getElementById("tt-wx");
+ if(seg){seg.querySelectorAll("button").forEach(function(b){b.onclick=function(){
+   seg.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+   b.classList.add("on"); TT_wx=b.dataset.w; ttCalc();};});}
+ var fr=document.getElementById("tt-fresh");
+ if(fr){fr.oninput=function(){TT_fresh=+fr.value;document.getElementById("tt-freshv").textContent=fr.value;ttCalc();};}
+ ttCalc();
+}
+/* ---- 真实降水数据（2015-2024 采青季，ERA5）---- */
+var TT_RAIN=[{y:2015,t:624.2,dry:22,mid:20,rain:19,mx:62.6},{y:2016,t:877.0,dry:17,mid:14,rain:30,mx:56.0},{y:2017,t:332.5,dry:35,mid:14,rain:12,mx:36.2},{y:2018,t:377.8,dry:28,mid:23,rain:10,mx:59.0},{y:2019,t:357.6,dry:22,mid:25,rain:14,mx:27.6},{y:2020,t:280.6,dry:30,mid:19,rain:12,mx:33.0},{y:2021,t:598.1,dry:21,mid:20,rain:20,mx:62.1},{y:2022,t:613.8,dry:25,mid:17,rain:19,mx:96.8},{y:2023,t:479.8,dry:28,mid:17,rain:16,mx:87.7},{y:2024,t:501.9,dry:20,mid:20,rain:21,mx:47.5}];
+function ttRenderRain(){
+ var ch=document.getElementById("tt-chart"); if(!ch)return;
+ var mxR=Math.max.apply(null,TT_RAIN.map(function(d){return d.rain;}));
+ ch.innerHTML=TT_RAIN.map(function(d){
+   var h=Math.max(4,d.rain/mxR*100);
+   return '<div class="col"><div class="bar" style="height:'+h+'%" title="'+d.y+' 雨天数 '+d.rain+'"></div><div class="yr">'+String(d.y).slice(2)+'</div></div>';
+ }).join("");
+ var n=TT_RAIN.length;
+ var sumT=TT_RAIN.reduce(function(a,d){return a+d.t;},0);
+ var sumDr=TT_RAIN.reduce(function(a,d){return a+d.dry;},0);
+ var sumMd=TT_RAIN.reduce(function(a,d){return a+d.mid;},0);
+ var sumRn=TT_RAIN.reduce(function(a,d){return a+d.rain;},0);
+ document.getElementById("tt-sum").innerHTML="近10年采青季均值：累计降水 <b>"+(sumT/n).toFixed(0)+" mm</b>，"+
+   "晴 "+(sumDr/n).toFixed(1)+" 天 / 多云 "+(sumMd/n).toFixed(1)+" 天 / 雨 "+(sumRn/n).toFixed(1)+" 天（每季约61天）。最多年 "+
+   TT_RAIN.reduce(function(a,d){return d.rain>a.rain?d:a;}).y+" 年，最少年 "+
+   TT_RAIN.reduce(function(a,d){return d.rain<a.rain?d:a;}).y+" 年——产量随年份天然波动。";
+ var tb=document.getElementById("tt-tbl");
+ tb.innerHTML='<tr><td>指标</td>'+TT_RAIN.map(function(d){return '<td>'+String(d.y).slice(2)+'</td>';}).join("")+'</tr>'+
+   '<tr><td>雨天数</td>'+TT_RAIN.map(function(d){return '<td>'+d.rain+'</td>';}).join("")+'</tr>'+
+   '<tr><td>累计mm</td>'+TT_RAIN.map(function(d){return '<td>'+d.t+'</td>';}).join("")+'</tr>';
+ var best=TT_RAIN.reduce(function(a,d){return d.dry>a.dry?d:a;});
+ document.getElementById("tt-yearpick").innerHTML="选做青季参考：<b>"+best.y+"</b> 年晴天数最多（"+best.dry+
+   " 天），最适合日光倒青；雨天最多的 "+TT_RAIN.reduce(function(a,d){return d.rain>a.rain?d:a;}).y+" 年须备足青楼加温倒青能力。";
+}
+window.addEventListener("load",function(){
+ try{ ttWireSim(); ttRenderRain(); }catch(e){console.error(e);}
+});
+</script>
+</section>
+
+</main>
+<footer class="foot">
+  数据主源：中国非物质文化遗产网 ihchina.cn · DB35/T 2157—2023 · GB/T 18745—2026（openstd.samr.gov.cn / std.samr.gov.cn）· 武夷山市政府统计 · 中国茶叶流通协会 · 百度百科牛栏坑词条。<br>
+  茶青价属口径差异项，仅作区间与玩法参数；带"待核实/占位"的行不当事实使用。
+</footer>
+
+<script>
+/* ================= 数据（来自已核验 JSON） ================= */
+const CONF = {verified:"已核验",cross_checked:"多源一致",interval:"区间",conflict:"口径冲突",needs_verification:"待核实",placeholder:"占位待补"};
+const CONF_SHORT = {verified:"verified",cross_checked:"cross_checked",interval:"interval",conflict:"conflict",needs_verification:"needs_verification",placeholder:"placeholder"};
+const badge = c=>'';
+
+const identity = {
+  name:"武夷岩茶（大红袍）制作技艺",code:"Ⅷ-63",seq:"413",batch:"第一批（2006年）",
+  category:"传统技艺",region:"福建省武夷山市",protect:"武夷山市文化馆",
+  doc:"国发〔2006〕18号《国务院关于公布第一批国家级非物质文化遗产名录的通知》",
+  unesco:"2022-11-29 随“中国传统制茶技艺及其相关习俗”列入人类非遗代表作名录",
+  steps:"官方概括 10 道工序 / DB35/T 2157 明细 16 动作节点",
+  src:"https://www.ihchina.cn/ （中国非遗网项目页）"
+};
+const terms=[
+ ["还阳","recovery of vitalizing","摇青后叶片充盈紧张、叶面恢复光泽"],
+ ["退青","recovery of withering","晾青后叶面失光泽呈萎软、青气消退"],
+ ["走水返阳","", "摇青使叶脉水分外渗，静置后重新分布、叶片返青充盈"],
+ ["看青做青","color making according to the leaf","依据鲜叶自身状态决定做青手法"],
+ ["看天做青","color changing according to the environment","依据天气条件调整做青参数"],
+ ["双炒双揉","","初炒初揉加复炒复揉的两轮炒揉"],
+ ["低温久烘","","文火长时间烘焙形成岩韵与耐存性"],
+ ["绿叶红镶边","","做青适度时叶缘轻发酵呈红边的标志状态"],
+ ["三红七绿","","做青适度的色泽经验标准"],
+ ["龟背形","","做青适度叶面向上凸起的形态"],
+ ["开面采","","新梢形成驻芽、叶片展开后再采的标准"],
+ ["岩韵","","武夷岩茶特有的滋味与香气综合风格"]
+];
+const hist=[
+ ["唐代","蜡面茶作为贡品，徐夤《谢尚书惠蜡面茶》","verified"],
+ ["元大德六年(1302)","高久住建御茶园","verified"],
+ ["明初","朱元璋“罢龙团、改制散茶”诏","verified"],
+ ["康熙末年","工艺成熟，王草堂《茶说》记载近今制法","verified"],
+ ["20世纪80年代后","电气化、机械化普及","verified"],
+ ["2006-05-20","列入第一批国家级非遗名录（Ⅷ-63）","verified"],
+ ["2022-11-29","随“中国传统制茶技艺”列入UNESCO人类非遗","verified"]
+];
+const lvstat=[
+ ["国家级","SSR","2 人","叶启桐、陈德华(已故)","verified"],
+ ["福建省级","SR","5 人","刘宝顺、王顺明、游玉琼、黄圣亮、刘安兴","verified"],
+ ["南平市级","R","5 人","吴宗燕、刘国英、刘锋、刘德喜、张回春","verified"],
+ ["武夷山市级","N","36 人","王国兴、陈孝文、苏炳溪(已故)…（完整批次以文化馆档案为准）","placeholder"]
+];
+const batchtl=[
+ ["2006-06","武夷山市公布首批 12 位市级传承人（苏炳溪、陈德华、叶启桐、王顺明、刘宝顺…）","verified"],
+ ["2015-03-20","第二批 6 位：刘安兴、苏德发、周启富、占仕权、刘德喜、张回春","verified"],
+ ["2022","武政综〔2022〕55号 第四批 14 位（含八角亭龙须茶、团茶、崇安贡茶等）","verified"],
+ ["2022-11-29","随“中国传统制茶技艺”列入 UNESCO 人类非遗","verified"],
+ ["2025","新增 30 名市级，四级合计 48 人；王顺明入选第六批国家级","verified"]
+];
+const inh=[
+ ["陈德华","national","SSR","国家级·04-1854","金宗北斗",["复式萎凋","看青做青看天做青","走水返阳","双炒双揉","低温久烘"],"verified","技艺理论权威 / 核心技能树"],
+ ["叶启桐","national","SSR","国家级·第一批","岩主",["传统做青","炭焙"],"verified","高阶师承节点"],
+ ["王顺明","national","SSR","第六批(2025)","琪明",["母树大红袍管护","岩茶国标工艺"],"cross_checked","标准制定者 / 剧情权威NPC"],
+ ["刘宝顺","provincial","SR","福建省级第五批","幔亭",["做青","拼配"],"verified","师承分支A"],
+ ["游玉琼","provincial","SR","福建省级第五批","永生/戏球",["规模化管理","炭焙"],"verified","师承分支B"],
+ ["黄圣亮","provincial","SR","福建省级","瑞泉",["老丛水仙","炭焙"],"verified","可拜师NPC"],
+ ["刘安兴","provincial","SR","福建省级(批次待核)","曦瓜",["品牌运营","精制"],"cross_checked","可拜师NPC"],
+ ["吴宗燕","municipal","R","南平市级","北岩",[],"verified","市级导师"],
+ ["刘国英","municipal","R","南平市级","岩上",[],"verified","市级导师"],
+ ["刘锋","municipal","R","南平市级","永乐天阁",[],"cross_checked","市级导师"],
+ ["刘德喜","municipal","R","南平市级","德兮谷",[],"verified","市级导师"],
+ ["张回春","municipal","R","南平市级","回春",[],"verified","市级导师"],
+ ["苏炳溪","county","N","市级首批12位之一","大坑口",[],"cross_checked","创始代际NPC"]
+];
+const brandMap=[["苏炳溪/苏德发","大坑口"],["陈德华","金宗北斗（北斗岩茶研究所）"],["叶启桐","岩主"],["王顺明","琪明"],["刘宝顺/周启富/占仕权","幔亭"],["刘锋/刘峰","永乐天阁"],["王国兴","宽庐"],["吴宗燕","北岩"],["游玉琼","永生/戏球"],["刘国英","岩上"],["黄圣亮","瑞泉"],["陈孝文","孝文家茶"],["刘安兴","曦瓜（香江）"],["刘德喜","德兮谷"],["张回春","回春"]];
+
+/* ================= 渲染 静态区 ================= */
+document.getElementById("arch-identity").innerHTML=`
+ <div class="kv"><span class="k">项目名称</span><span class="v">${identity.name} ${badge('verified')}</span></div>
+ <div class="kv"><span class="k">项目序号 / 编号</span><span class="v">${identity.seq} / ${identity.code}</span></div>
+ <div class="kv"><span class="k">公布批次</span><span class="v">${identity.batch}</span></div>
+ <div class="kv"><span class="k">类别</span><span class="v">${identity.category}</span></div>
+ <div class="kv"><span class="k">所属/申报地区</span><span class="v">${identity.region}</span></div>
+ <div class="kv"><span class="k">保护单位</span><span class="v">${identity.protect}</span></div>
+ <div class="kv"><span class="k">批准文号</span><span class="v" style="max-width:60%">${identity.doc}</span></div>
+ <div class="kv"><span class="k">UNESCO</span><span class="v" style="max-width:60%">${identity.unesco}</span></div>
+ <div class="src"><b>来源：</b><a href="${identity.src}" target="_blank" rel="noopener">${identity.src}</a></div>`;
+
+
+
+/* ===== 工序知识卡片（数据取自第5章 Excel，5.1–5.16） ===== */
+const STEPS=[{"no": "5.1", "title": "采摘", "alias": "开面采", "clauses": [{"cn": "5.1", "sub": "开面采", "text": "当新梢形成驻芽，顶叶展开后采3～4叶，俗称开面采。采摘要求掌心向上，以食指钩住鲜叶，用拇指指头之力，将新梢摘断。"}], "brief": "当新梢形成驻芽，顶叶展开后采3～4叶，俗称开面采。采摘要求掌心向上，…"}, {"no": "5.2", "title": "倒青（萎凋）", "alias": "日光倒青", "clauses": [{"cn": "5.2.1", "sub": "日光倒青", "text": "茶青倒入青弧内，抖松散热，再经过开青，将茶青均匀平铺于水筛上，置于太阳光下进行晒青，晒青时间应根据茶青老嫩、品种、采摘时间、产地、气候等因素决定，期间可翻拌茶青1～2次，可采用“两晒两晾”方式。"}, {"cn": "5.2.2", "sub": "加温倒青", "text": "将茶青摊于青楼二层的竹帘上，用柴火加温。期间适时翻拌茶青，使茶青受热均匀。"}, {"cn": "5.2.3", "sub": "倒青程度", "text": "茶青由鲜绿色转为暗绿色，叶面失去光泽，用手触摸茶青质地转为稍软，第二叶自然下垂，由青气转为略带清香，即可进入做青工序。"}], "brief": "茶青倒入青弧内，抖松散热，再经过开青，将茶青均匀平铺于水筛上，置于太…"}, {"no": "5.3", "title": "做青（晾青⇌摇青）", "alias": "概述", "clauses": [{"cn": "5.3.1", "sub": "概述", "text": "通过晾青、摇青，再晾青、摇青，交替循环，反复多次，根据“看青做青、看天做青”的原则来决定摇青次数和轻重以及晾青厚度和时间，当青叶呈现“绿叶红镶边”，为“三红七绿”时，即可进入炒青工序。"}, {"cn": "5.3.2", "sub": "摇青", "text": "用水筛进行手工摇青，使青叶在水筛面上作旋转与翻滚运动，茶青与筛面、茶青之间相互摩擦碰撞，经过多次摇青后，让青叶呈现绿叶红镶边，重摇时可以加以“做手”。根据“看青做青”的原则来决定摇青程度，每次摇青后，茶青都呈现出不同程度的还阳状态。"}, {"cn": "5.3.3", "sub": "做手", "text": "亦称碰青，将双掌直竖，用双手将茶青挤合放松，进行轻轻拍打抖碰，使青叶互碰而磨擦，以弥补摇青不足。"}, {"cn": "5.3.4", "sub": "晾青", "text": "每次摇青后将茶青收拢或并筛，前期薄摊，中后期逐渐堆厚成“鸟巢”状，放置于青架上进行摊晾发酵，根据“看青做青、看天做青”的原则来决定晾青厚度和时间，每次晾青，茶青退青达一定程度时，即可进行下一次摇青。"}], "brief": "通过晾青、摇青，再晾青、摇青，交替循环，反复多次，根据“看青做青、看…"}, {"no": "5.4", "title": "初炒", "alias": "概述", "clauses": [{"cn": "5.4.1", "sub": "概述", "text": "宜使用斜锅进行炒青，当锅底壁发白，手伸至锅口上方手背有一定灼热感但又可承受时，则锅温已达到初炒温度要求。将适量做青叶投入锅内进行炒青，当青叶变软，炒熟，炒透时即可起锅进行初揉。炒青有团炒、翻炒、吊炒三种手法，前期团炒，中期翻炒，后期吊炒。"}, {"cn": "5.4.2", "sub": "团炒", "text": "双手手指分开，执茶青呈球形，用手不离叶、茶青不散开的方式在锅中滚炒，以快速提高叶温。当水汽大量产生，茶青会烫手即行翻炒。"}, {"cn": "5.4.3", "sub": "翻炒", "text": "炒时双手手指并拢，手心先向下呈半圆形从锅中向锅边移动，至手掌边相靠时手心即翻转向上，将茶青整体自下而上、由里向外翻动。"}, {"cn": "5.4.4", "sub": "吊炒", "text": "手执茶青向上离锅心一定的高度，停留片刻后使茶青呈松散状飘落入锅，如此往复。"}], "brief": "宜使用斜锅进行炒青，当锅底壁发白，手伸至锅口上方手背有一定灼热感但又…"}, {"no": "5.5", "title": "初揉", "alias": "倒蝶形回转揉捻", "clauses": [{"cn": "5.5", "sub": "倒蝶形回转揉捻", "text": "青叶起锅后置于揉茶苈上趁热揉捻，中间解块一次。揉捻至茶汁部分外溢黏手，茶叶基本卷成条索，即可解块复炒。采用双手向左右前方交叉式的倒蝶形回转手法揉捻，一手拇指打开加压搓揉，另一手手指并拢护住茶团为推进动力，双手交叉替换进行。"}], "brief": "青叶起锅后置于揉茶苈上趁热揉捻，中间解块一次。揉捻至茶汁部分外溢黏手…"}, {"no": "5.6", "title": "复炒", "alias": "", "clauses": [{"cn": "5.6", "sub": "", "text": "用双手将初揉的茶叶呈圆形散铺于锅中，用双手指尖收聚茶叶翻面，重复几次后即可起锅复揉。"}], "brief": "用双手将初揉的茶叶呈圆形散铺于锅中，用双手指尖收聚茶叶翻面，重复几次…"}, {"no": "5.7", "title": "复揉", "alias": "", "clauses": [{"cn": "5.7", "sub": "", "text": "揉法同初揉，揉速稍加快，使条索进一步卷曲紧结，茶汁充分溢出，即可解块送入焙间初焙。"}], "brief": "揉法同初揉，揉速稍加快，使条索进一步卷曲紧结，茶汁充分溢出，即可解块…"}, {"no": "5.8", "title": "初焙", "alias": "亦称毛火、走水焙、抢水焙", "clauses": [{"cn": "5.8", "sub": "亦称毛火、走水焙、抢水焙", "text": "经过“双炒双揉”后的茶叶送入焙间，倒入焙笼中的焙筛上，并薄摊均匀，然后将焙笼移至焙窟上，采用明火烘焙。用手判断茶叶接近半干时即应翻焙，取下焙笼置于焙盘上，双手翻拌并摊开焙筛中的茶叶，将焙笼移向较低温度的焙窟上再焙，中间翻焙1次，焙笼逐渐向较低温度的焙窟上移动再焙，当茶叶不粘手并有刺手感时即可下焙进行扬簸。"}], "brief": "经过“双炒双揉”后的茶叶送入焙间，倒入焙笼中的焙筛上，并薄摊均匀，然…"}, {"no": "5.9", "title": "扬簸", "alias": "", "clauses": [{"cn": "5.9", "sub": "", "text": "初焙后的茶叶倒入簸箕，每2焙笼茶叶做1次扬簸，使叶温下降，并扬去碎末、三角片、轻条、梗皮及夹杂物。"}], "brief": "初焙后的茶叶倒入簸箕，每2焙笼茶叶做1次扬簸，使叶温下降，并扬去碎末…"}, {"no": "5.10", "title": "凉索", "alias": "宝色／蛙皮绿", "clauses": [{"cn": "5.10", "sub": "宝色／蛙皮绿", "text": "将扬簸后的茶叶摊在水筛上，每6焙摊成1筛，再移出焙间置于凉架上摊凉后，手握凉索叶变软，闻之有熟化果香，色泽变为油亮沙黄（俗称宝色或蛙皮绿），即可进行拣剔。"}], "brief": "将扬簸后的茶叶摊在水筛上，每6焙摊成1筛，再移出焙间置于凉架上摊凉后…"}, {"no": "5.11", "title": "拣剔", "alias": "含“巡茶”", "clauses": [{"cn": "5.11", "sub": "含“巡茶”", "text": "拣茶工对凉索的茶叶进行拣剔，拣去黄片、茶梗、三角片、夹杂物等，再由拣茶工将拣剔过的茶叶巡拣一遍（俗称为“巡茶”），将尚未拣剔的黄片、茶梗全部去尽，即可进行复焙。"}], "brief": "拣茶工对凉索的茶叶进行拣剔，拣去黄片、茶梗、三角片、夹杂物等，再由拣…"}, {"no": "5.12", "title": "复焙", "alias": "", "clauses": [{"cn": "5.12", "sub": "", "text": "经拣剔的茶叶，放入焙笼内，将其平铺于焙筛上，进行烘焙。焙至用手捻茶成末即可进行吃火。"}], "brief": "经拣剔的茶叶，放入焙笼内，将其平铺于焙筛上，进行烘焙。焙至用手捻茶成…"}, {"no": "5.13", "title": "吃火", "alias": "", "clauses": [{"cn": "5.13", "sub": "", "text": "对足干茶叶再进行烘焙，根据产品要求确定焙火程度。焙足，焙透，焙匀后即可进行团包。"}], "brief": "对足干茶叶再进行烘焙，根据产品要求确定焙火程度。焙足，焙透，焙匀后即…"}, {"no": "5.14", "title": "团包", "alias": "", "clauses": [{"cn": "5.14", "sub": "", "text": "茶叶吃火起焙摊凉后用毛边纸进行团包，团包时将纸连茶取于左手、靠于胸前，右手拾起纸面，四面拾褶紧紧捻成圆包。拾褶后于“纸脐”上一压，将团包褶合口向下放置于簸箕中，等候补火。"}], "brief": "茶叶吃火起焙摊凉后用毛边纸进行团包，团包时将纸连茶取于左手、靠于胸前…"}, {"no": "5.15", "title": "补火", "alias": "俗称“坑火”", "clauses": [{"cn": "5.15", "sub": "俗称“坑火”", "text": "补火俗称“坑火”，补火时焙笼较高的一端朝上，将团包茶叠放于焙笼中，每焙笼放入3层团包茶，再将焙笼放于焙窟上，焙笼顶加盖焙苈，当手触焙笼上部团包纸面有热度即可。"}], "brief": "补火俗称“坑火”，补火时焙笼较高的一端朝上，将团包茶叠放于焙笼中，每…"}, {"no": "5.16", "title": "装箱", "alias": "", "clauses": [{"cn": "5.16", "sub": "", "text": "补火后，趁热装箱，将茶叶装入内衬有锡箔纸或毛边纸的茶箱内，即可入库，供下一步处理。"}], "brief": "补火后，趁热装箱，将茶叶装入内衬有锡箔纸或毛边纸的茶箱内，即可入库，…"}];
+function renderStepCards(){
+  document.getElementById("stepcards").innerHTML=STEPS.map((s,i)=>`
+   <div class="scard" onclick="openStep(${i})">
+     <span class="sn">${s.no}</span><div class="stt">${s.title}</div>
+     ${s.alias?`<div class="sal">${s.alias}</div>`:''}
+     <div class="sbr">${s.brief}</div>
+     <div class="sfoot"><span>查看 ${s.clauses.length} 条原文 ›</span><span class="ck">第5章</span></div>
+   </div>`).join("");
+}
+function openStep(i){
+  const s=STEPS[i];
+  document.getElementById("scmNo").textContent="第 5 章 "+s.no;
+  document.getElementById("scmTitle").textContent=s.no+" "+s.title;
+  document.getElementById("scmBody").innerHTML=s.clauses.map(c=>`
+    <div class="clause"><div class="ch"><span class="cn">${c.cn}</span>${c.sub&&c.sub!=="—"&&c.sub!==s.title?`<span class="cs">${c.sub}</span>`:''}</div>
+      <div class="ct">${c.text}</div></div>`).join("");
+  document.getElementById("scModal").classList.add("on");document.body.style.overflow="hidden";
+}
+function closeStep(){document.getElementById("scModal").classList.remove("on");document.body.style.overflow="";}
+document.getElementById("scModal").addEventListener("click",e=>{if(e.target.id==="scModal")closeStep();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeStep();});
+renderStepCards();
+
+/* ===== 术语知识卡片（数据取自第3章 Excel，3.3–3.11） ===== */
+const TERMS_FULL=[{"no": "3.3", "name": "两晒两晾", "en": "sun-withering twice and air-withering twice", "alias": "—", "text": "将青叶放在太阳光下进行第一次晒青，到一定程度收起，放到阴凉处摊晾，尔后在太阳光下进行第二次晒青，达到适度后，收到青间晾青的过程。", "brief": "将青叶放在太阳光下进行第一次晒青，到一定程度收起，放到阴…"}, {"no": "3.4", "name": "青楼", "en": "the room for roasted tea", "alias": "烘青楼", "text": "在茶厂的一楼可以提供热源，二楼有倒青设施的场所。", "brief": "在茶厂的一楼可以提供热源，二楼有倒青设施的场所。"}, {"no": "3.5", "name": "看青做青", "en": "color changing according to their status", "alias": "—", "text": "根据茶树的品种、采青时间、产地、老嫩度、倒青程度等不同情况来决定做青的手法和程度的掌控。", "brief": "根据茶树的品种、采青时间、产地、老嫩度、倒青程度等不同情…"}, {"no": "3.6", "name": "看天做青", "en": "color changing according to the environment", "alias": "—", "text": "根据季节、天气、温湿度等不同情况来决定做青的手法和程度的掌控。", "brief": "根据季节、天气、温湿度等不同情况来决定做青的手法和程度的…"}, {"no": "3.7", "name": "还阳", "en": "recovery of vitalizing", "alias": "—", "text": "青叶经过摇青后，叶片呈充盈紧张的状态，叶面恢复光泽。", "brief": "青叶经过摇青后，叶片呈充盈紧张的状态，叶面恢复光泽。"}, {"no": "3.8", "name": "退青", "en": "recovery of withering", "alias": "—", "text": "青叶经过晾青后，叶面失去光泽呈萎软状态，青气消退。", "brief": "青叶经过晾青后，叶面失去光泽呈萎软状态，青气消退。"}, {"no": "3.9", "name": "绿叶红镶边", "en": "green leaves with red border", "alias": "—", "text": "青叶经过做青后，青叶中间呈现绿色而叶缘为朱红色。", "brief": "青叶经过做青后，青叶中间呈现绿色而叶缘为朱红色。"}, {"no": "3.10", "name": "三红七绿", "en": "three red and seven green", "alias": "—", "text": "做青适度的茶青绿叶红镶边的程度为三成红七成绿左右。", "brief": "做青适度的茶青绿叶红镶边的程度为三成红七成绿左右。"}, {"no": "3.11", "name": "双炒双揉", "en": "double roasting and double rolling", "alias": "—", "text": "青叶经过初炒初揉后，基本成条，再通过复炒复揉，使条索更加紧结的过程。", "brief": "青叶经过初炒初揉后，基本成条，再通过复炒复揉，使条索更加…"}];
+function renderTermCards(){
+  document.getElementById("terms").innerHTML=TERMS_FULL.map((t,i)=>`
+   <div class="scard" onclick="openTerm(${i})">
+     <span class="sn">${t.no}</span><div class="stt">${t.name}</div>
+     <div class="sal">${t.en}</div>
+     <div class="sbr">${t.brief}</div>
+     <div class="sfoot"><span>查看定义原文 ›</span><span class="ck">第3章</span></div>
+   </div>`).join("");
+}
+function openTerm(i){
+  const t=TERMS_FULL[i];
+  document.getElementById("tmNo").textContent="第 3 章 "+t.no;
+  document.getElementById("tmTitle").textContent=t.name;
+  document.getElementById("tmBody").innerHTML=`<div class="clause">
+     <div class="ch"><span class="cn">${t.no}</span><span class="cs">${t.name}</span></div>
+     <div class="trow"><b>英文译名：</b><span class="ten">${t.en}</span></div>
+     ${t.alias&&t.alias!=="—"?'<div class="trow"><b>别名／注：</b>'+t.alias+'</div>':''}
+     <div class="trow"><b>标准定义：</b>${t.text}</div>
+   </div>`;
+  document.getElementById("termModal").classList.add("on");document.body.style.overflow="hidden";
+}
+function closeTerm(){document.getElementById("termModal").classList.remove("on");document.body.style.overflow="";}
+document.getElementById("termModal").addEventListener("click",e=>{if(e.target.id==="termModal")closeTerm();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTerm();});
+renderTermCards();
+
+document.getElementById("hist").innerHTML = hist.map(h=>
+ `<div class="ev"><span class="yr">${h[0]}</span> ${badge(h[2])}<div>${h[1]}</div></div>`).join("");
+
+document.getElementById("lvstat").innerHTML = lvstat.map(l=>
+ `<div class="card"><span class="rarity r-${l[1]}">${l[1]}</span> <b>${l[0]}</b> ${badge(l[4])}<div style="font-size:26px;font-weight:800;color:var(--tea-d);margin:4px 0">${l[2]}</div><div style="font-size:13px;color:var(--gray)">${l[3]}</div></div>`).join("");
+
+document.getElementById("batchtl").innerHTML = batchtl.map(b=>
+ `<div class="ev"><span class="yr">${b[0]}</span> ${badge(b[2])}<div>${b[1]}</div></div>`).join("");
+
+/* 传承结构金字塔 */
+const PYRAMID=[
+ ["国家级","3 人","叶启桐 · 陈德华(已故) · 王顺明","r-SSR",100],
+ ["福建省级","5 人","刘宝顺 · 游玉琼 · 黄圣亮 · 刘安兴","r-SR",74],
+ ["南平市级","5 人","吴宗燕 · 刘国英 · 刘锋 · 刘德喜 · 张回春","r-R",56],
+ ["武夷山市级","36 人","王国兴 · 陈孝文 · 苏炳溪(已故) 等（完整以文化馆档案为准）","r-N",40]
+];
+function renderPyramid(){
+ document.getElementById("pyramid").innerHTML = PYRAMID.map(p=>`
+  <div class="pyr-row">
+    <div class="pyr-bar ${p[3]}" style="width:${p[4]}%"><span>${p[0]}</span></div>
+    <div class="pyr-meta"><b>${p[1]}</b><span>${p[2]}</span></div>
+  </div>`).join("");
+}
+const LEVELNAME={national:"国家级代表性传承人",provincial:"福建省级代表性传承人",municipal:"市级代表性传承人（南平／武夷山）",county:"市级早期批次代表性传承人"};
+function renderInhCards(){
+ const order=[["national"],["provincial"],["municipal"],["county"]];
+ let html="";
+ order.forEach(g=>{
+   const arr=inh.filter(p=>p[1]===g[0]); if(!arr.length)return;
+   html+=`<h3 class="blk">${LEVELNAME[g[0]]} · ${arr.length} 位</h3><div class="grid g2">`;
+   html+=arr.map(p=>`
+     <div class="card">
+       <div><span class="rarity r-${p[2]}">${p[2]}</span> <b style="font-size:18px">${p[0]}</b></div>
+       <div style="font-size:13px;color:var(--gray);margin:3px 0">${p[3]} · 品牌 ${p[4]}</div>
+       <div>${p[5].map(s=>`<span class="pill">${s}</span>`).join('')||'<span style="font-size:12px;color:var(--gray)">—</span>'}</div>
+       <div class="src">游戏定位：<b>${p[7]}</b></div>
+     </div>`).join("");
+   html+=`</div>`;
+ });
+ document.getElementById("inhcards").innerHTML=html;
+}
+renderPyramid(); renderInhCards();
+
+document.getElementById("brandmap").innerHTML =
+ `<div class="src"><b>来源：</b>饮茶人网、帮帮团等聚合来源，需以文化馆档案复核 ${badge('cross_checked')}</div>
+  <table style="margin-top:8px"><tr><th>传承人</th><th>品牌</th></tr>${brandMap.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td></tr>`).join("")}</table>`;
+
+/* ================= 导航 ================= */
+function go(id){document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
+ document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id===id));
+ window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+
+/* ================= 游戏《做青》 ================= */
+const G={quality:0,yieldJin:0,step:0,weather:null};
+const WRAP=document.getElementById("gameWrap");
+
+function hud(extra=''){return `<div class="hud">
+  <span>品质分 <b id="hq">${G.quality}</b></span>
+  <span>预计干茶 <b id="hy">${G.yieldJin}</b> 斤</span>
+  <span>工序 <b>${G.step}/6</b></span>${extra}</div>`;}
+
+function stage(title,inner){return `<div class="stage"><h3 class="blk" style="margin-top:0">${title}</h3>${inner}</div>`;}
+
+function s0(){
+ WRAP.innerHTML=hud()+stage("序章 · 接祖业",
+  `<p class="lead">祖父留下祖传小茶厂和一本记着16道工序的旧册子。今天是你独立做青的第一天。第一步，看天。</p>
+   <div class="note">真实依据：DB35/T 2157 规定"看天做青"——天气决定做青手法；雨天日光倒青无法进行，只能改"青楼加温倒青"（标准明文双路径）。</div>
+   <button class="btn" onclick="pickW('sunny')">☀ 连续晴天</button>
+   <button class="btn sec" onclick="pickW('rainy')">🌧 采青季下雨</button>`);
+}
+function pickW(w){
+ G.weather=w;
+ const isS=w==='sunny';
+ WRAP.innerHTML=hud()+stage("第一章 · 看天做青",
+  `<p class="lead">${isS?'晴天：可走日光倒青，两晒两晾，折干比 7~8:1，品质上限高。':'雨天：日光倒青受阻，只能进青楼加温倒青，折干比恶化到 12~13:1，同样鲜叶出茶减约42%，且收茶青"要扣雨水"。'}</p>
+   <div class="note">折干率模型：晴 ${isS?'7~8:1':'12~13:1'} ｜ 成品 = 鲜叶 ÷ 折干比 × 优质率(≈0.5) × 精制得率(≈0.5)</div>
+   <div class="src">数据锚点：鲜叶投入 800 斤（模拟）。雨天折干比 12.5，晴天 7.5。</div>
+   <button class="btn" onclick="s1()">进入倒青 ▶</button>`);
+}
+function ratio(){return G.weather==='sunny'?7.5:12.5;}
+
+/* 倒青：进度条停在绿区 */
+function s1(){
+ G.step=2;WRAP.innerHTML=hud()+stage("倒青 · 失水进度（点击停针）",
+  `<p>把失水进度停在绿色判据区间：叶色鲜绿→暗绿、手触稍软、第二叶自然下垂、青气转清香。</p>
+   <div class="bar"><div class="zone" style="left:55%;width:25%"></div><div class="needle" id="nd1"></div><div class="lab">鲜绿 ←→ 过干</div></div>
+   <button class="btn" id="st1" onclick="stop1()">停！</button>
+   <div id="r1"></div>`);
+ const nd=document.getElementById("nd1");let pos=0,dir=1;
+ const iv=setInterval(()=>{pos+=dir*3;if(pos>=100||pos<=0)dir*=-1;nd.style.left=pos+"%";if(window.__i1)window.__i1=iv;},30);
+ window.__stop1=()=>{clearInterval(iv);return pos;};
+}
+function stop1(){
+ const pos=window.__stop1();const good=pos>=55&&pos<=80;
+ G.quality+=good?20:good===false&&pos>=45&&pos<=90?10:0;
+ document.getElementById("st1").disabled=true;
+ document.getElementById("r1").innerHTML=good?'<p style="color:#2f7d4f">倒青到位，进入做青。</p>':'<p style="color:#b23b2e">偏'+(pos<55?'生':'过干')+'，风味受损。仍可继续。</p>';
+ setTimeout(()=>s2(),900);
+}
+/* 做青：三红七绿 定住 */
+function s2(){
+ G.step=3;WRAP.innerHTML=hud()+stage("做青 · 三红七绿（点击定住红边比例）",
+  `<p>摇青⇌静置交替，盯住红边比例。适度标志：<b>三红七绿</b>（约三成红）/ 绿叶红镶边 / 龟背形。</p>
+   <div class="bar"><div class="zone" style="left:28%;width:14%"></div><div class="needle" id="nd2"></div><div class="lab">红边 0% →100%</div></div>
+   <button class="btn" id="st2" onclick="stop2()">定！</button>
+   <div id="r2"></div>`);
+ const nd=document.getElementById("nd2");let pos=0,dir=1;
+ const iv=setInterval(()=>{pos+=dir*2.4;if(pos>=100||pos<=0)dir*=-1;nd.style.left=pos+"%";},28);
+ window.__stop2=()=>{clearInterval(iv);return pos;};
+}
+function stop2(){
+ const pos=window.__stop2();const good=pos>=28&&pos<=42;
+ G.quality+=good?25:12;document.getElementById("st2").disabled=true;
+ document.getElementById("r2").innerHTML=good?'<p style="color:#2f7d4f">三红七绿，兰花香起！</p>':'<p style="color:#b23b2e">做青'+(pos<28?'不透':'过红')+'，香气打折。</p>';
+ setTimeout(()=>s3(),900);
+}
+/* 双炒双揉 控温 */
+function s3(){
+ G.step=4;WRAP.innerHTML=hud()+stage("双炒双揉 · 控制锅温在 240~280℃",
+  `<p>初炒 240~280℃ 杀青定香，双炒双揉成"蜻蜓头、蛙皮点、三节色"。点动加热/降火，把指针保持在绿区约 6 秒后出锅。</p>
+   <div class="bar"><div class="zone" style="left:48%;width:26%"></div><div class="needle" id="nd3"></div><div class="lab">200← 锅温(℃) →320</div></div>
+   <button class="btn" onclick="heat(6)">🔥 加火</button><button class="btn sec" onclick="heat(-6)">💧 降火</button>
+   <button class="btn" id="st3" onclick="stop3()">出锅 ▶</button><div id="r3"></div>`);
+ let t=230;const nd=document.getElementById("nd3");
+ window.__t=()=>t;
+ const iv=setInterval(()=>{t+=(Math.random()-.5)*10;
+   t=Math.max(200,Math.min(320,t));nd.style.left=((t-200)/120*100)+"%";
+   window.__tval=t;},180);
+ window.__iv3=iv;
+}
+function heat(d){if(window.__tval!=null){window.__tval=Math.max(200,Math.min(320,window.__tval+d));document.getElementById("nd3").style.left=((window.__tval-200)/120*100)+"%";}}
+function stop3(){
+ clearInterval(window.__iv3);const t=window.__tval;const good=t>=240&&t<=280;
+ G.quality+=good?18:8;document.getElementById("st3").disabled=true;
+ document.getElementById("r3").innerHTML=good?'<p style="color:#2f7d4f">条索紧结，进焙间。</p>':'<p style="color:#b23b2e">锅温'+(t<240?'偏低红边不显':'过高焦边')+'。</p>';
+ setTimeout(()=>s4(),900);
+}
+/* 炭焙：火候档 */
+function s4(){
+ G.step=5;WRAP.innerHTML=hud()+stage("第三章 · 炭与火（选火候档 + 翻焙）",
+  `<p>荔枝/龙眼木炭，打焙披灰0.5~0.8cm盖严无明火；焙笼60~120℃、八分满。火候档位（模拟档位，单一来源，非事实）越足越醇厚耐存但掩盖花香。</p>
+   <div id="firebtns">
+     <button class="btn sec" onclick="fire('轻火',80,14)">轻火 70~85℃</button>
+     <button class="btn sec" onclick="fire('中火',100,18)">中火 95~110℃</button>
+     <button class="btn sec" onclick="fire('足火',125,20)">足火 120~130℃</button>
+   </div><div id="r4"></div>`);
+}
+function fire(name,temp,bonus){
+ document.getElementById("firebtns").innerHTML=`<p>你选了 <b>${name}</b>（约${temp}℃）。现在做"翻焙"小游戏——按节奏点击翻动，别漏翻（真实：每20~40分钟翻一次，硬翻+软翻结合）。</p>`;
+ let flips=0;WRAP.insertAdjacentHTML('beforeend',
+  `<div class="stage"><h3 class="blk" style="margin-top:0">翻焙 · 在进度条满前点击「翻焙」（需≥3次）</h3>
+   <div class="bar"><div class="zone" style="left:0;width:100%;background:#eee;border:none"></div><div class="needle" id="nd4"></div></div>
+   <button class="btn" id="fb" onclick="doFlip()">🔄 翻焙（已 ${''}<span id="fc">0</span>）</button>
+   <div id="r5"></div></div>`);
+ window.__flips=0;const nd=document.getElementById("nd4");let p=0;
+ const iv=setInterval(()=>{p+=2.5;nd.style.left=Math.min(p,100)+"%";
+   if(p>=100){clearInterval(iv);finishRoast(name,bonus);}},120);
+ window.__ivf=iv;window.__nb=bonus;window.__nm=name;
+}
+function doFlip(){
+ window.__flips++;document.getElementById("fc").textContent=window.__flips;
+ const nd=document.getElementById("nd4");nd.style.left="0%";clearInterval(window.__ivf);
+ const iv=setInterval(()=>{let p=parseFloat(nd.style.left)||0;p+=2.5;nd.style.left=Math.min(p,100)+"%";
+   if(p>=100){clearInterval(iv);finishRoast(window.__nm,window.__nb);}},120);
+ window.__ivf=iv;
+ document.getElementById("fb").innerHTML='🔄 翻焙（已 <span id="fc">'+window.__flips+'</span>）';
+}
+function finishRoast(name,bonus){
+ clearInterval(window.__ivf);
+ const flips=window.__flips;const flipOk=flips>=3;
+ G.quality+= bonus + (flipOk?10:-6);
+ // 产量：鲜叶800 / 折干比 × 优质率0.5 × 精制0.5
+ G.yieldJin = Math.round(800/ratio()*0.5*0.5*10)/10;
+ s5(name,flipOk,flips);
+}
+function s5(name,flipOk,flips){
+ G.step=6;
+ let grade,gt;
+ if(G.quality>=90){grade="特级 · 可收入非遗档案";gt="🏆";}
+ else if(G.quality>=70){grade="一级 · 高端坑涧水准";gt="🌟";}
+ else if(G.quality>=50){grade="二级 · 优质口粮";gt="✅";}
+ else {grade="三级 · 需返工补火";gt="⚠️";}
+ WRAP.innerHTML=hud()+stage(gt+" 终章 · 立标 / 定级",
+  `<div class="outcard">
+    <div style="font-size:20px;font-weight:800;color:var(--tea-d)">${grade}</div>
+    <div class="kv"><span class="k">天气</span><span class="v">${G.weather==='sunny'?'晴（日光倒青 7~8:1）':'雨（青楼加温倒青 12~13:1）'}</span></div>
+    <div class="kv"><span class="k">鲜叶投入</span><span class="v">800 斤</span></div>
+    <div class="kv"><span class="k">折干比</span><span class="v">${ratio()}:1</span></div>
+    <div class="kv"><span class="k">预计干茶</span><span class="v">${G.yieldJin} 斤（含优质率/精制得率各≈0.5）</span></div>
+    <div class="kv"><span class="k">火候</span><span class="v">${name} ${flipOk?'（翻焙到位）':'（翻焙不足·扣品质）'}</span></div>
+    <div class="kv"><span class="k">综合品质分</span><span class="v">${G.quality}</span></div>
+   </div>
+   <div class="note" style="margin-top:12px">你这一局的每个数值都来自同一批档案数据：折干率、终点判据、三红七绿、锅温、翻焙节奏——回到 <b>① 档案区</b> 都能点开看到 DB35/T 2157 出处。火候档位光谱是单一来源，仅作玩法模拟、未标"已核验"。</div>
+   <button class="btn" onclick="s0()">↺ 再开一季</button>
+   <button class="btn sec" onclick="go('archive')">查看工艺档案 →</button>`);
+}
+s0();
+</script>
+</body>
+</html>
